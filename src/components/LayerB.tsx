@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './Layer.css'
+import LayerC from './LayerC'
 
 function LayerB() {
     const [count, setCount] = useState(0)
@@ -7,7 +8,7 @@ function LayerB() {
     console.log('LayerB rendered!')
 
     return (
-        <div className="layer">
+        <>
             <div className="display-block">
                 <p>Layer: <span className="blue">B</span></p>
                 <div className="card">
@@ -16,7 +17,8 @@ function LayerB() {
                     </button>
                 </div>
             </div>
-        </div>
+            <LayerC />
+        </>
     )
 }
 

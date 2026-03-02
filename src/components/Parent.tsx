@@ -10,7 +10,7 @@ function Parent() {
 
     // const [count, setCount] = useState(0)
     // const [text, setText] = useState('test')
-    console.log('Parent rendered')
+    // console.log('Parent rendered')
 
     return (
         <div className='parent-frame'>

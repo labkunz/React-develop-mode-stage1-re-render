@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import Parent from './components/Parent'
+import LayerA from './components/LayerA'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -15,6 +16,8 @@ function App() {
         </button>
       </div>
       <Parent />
+      <div className="distance"></div>
+      <LayerA />
     </>
   )
 }
