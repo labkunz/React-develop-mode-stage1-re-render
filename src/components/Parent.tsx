@@ -3,6 +3,11 @@ import Child from './Child'
 import './Parent.css'
 
 function Parent() {
+    const testObj = {
+        id: 7,
+        title: 'ref from Parent'
+    }
+
     const [count, setCount] = useState(0)
     // const [text, setText] = useState('test')
     console.log('Parent rendered')
@@ -18,7 +23,7 @@ function Parent() {
                     {text}
                 </button> */}
             </div>
-            <Child />
+            <Child {...testObj} />
         </div>
     ) 
 }
