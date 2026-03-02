@@ -1,73 +1,36 @@
-# React + TypeScript + Vite
+# Vue vs React 開發模式對照手冊
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 主題：re-render 機制
 
-Currently, two official plugins are available:
+### Step 1：知道React什麼時候會re-render
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 測試元件：Parent / Child
+  - 元件裡面只放入簡單可辨識敘述，以及外框顏色區分
+  - 放入 `console.log(XXX rendered)` 以便觀察
+- 使用方式：App使用Parent，Parent使用Child
+- 測試情境：
+  1. 在App使用 counter 並實際去點擊觸發，觀察 rendered 狀況
+  2. 把 counter 移動到Parent，觀察 rendered 狀況
+  3. 不使用 counter ，改成別的 state 並改變它，觀察 rendered 狀況
 
-## React Compiler
+#### 我觀察到了什麼？
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 建立好測試環境1後，我去點擊counter並查看檢查工具，看到這三個元件都會再渲染一次
+- 改使用測試環境2後，變成是 Parent 和 Child 這兩個觸發渲染
+- 透過這樣觀察後，可以得知父元件有相關變動時，在裡面有使用到的子元件全部都會觸發重新渲染
 
-## Expanding the ESLint configuration
+### Step 2：引入 React.memo，看看他擋住了什麼
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- 測試元件：Child
+- 
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 觀察：效能優化方式
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+#### 1. composition pattern
+又稱「children as props」
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 補充
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+#### 1. StrictMode
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+#### 2. React DevTools Profiler
