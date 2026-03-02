@@ -3,7 +3,7 @@ import Child from './Child'
 import './Parent.css'
 
 function Parent() {
-    const testObj = {
+    const testObj: { id: number, title: string } = {
         id: 7,
         title: 'ref from Parent'
     }
@@ -23,7 +23,7 @@ function Parent() {
                     {text}
                 </button> */}
             </div>
-            <Child {...testObj} />
+            <Child data={testObj} />
         </div>
     ) 
 }
