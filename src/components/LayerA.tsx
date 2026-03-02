@@ -4,6 +4,15 @@ import LayerB from './LayerB'
 
 function LayerA() {
     const [count, setCount] = useState(0)
+    const data = {
+        fistname: 'Kent',
+        lastname: 'Chen',
+        index: 583,
+    }
+
+    function handleReset() {
+        setCount(0)
+    }
 
     console.log('LayerA rendered!')
 
@@ -13,11 +22,11 @@ function LayerA() {
                 <p>Layer: <span className="red">A</span></p>
                 <div className="card">
                     <button onClick={() => setCount((count) => count + 1)}>
-                        count is {count}
+                        add count
                     </button>
                 </div>
             </div>
-            <LayerB />
+            <LayerB count={count} config={data} onReset={handleReset} />
         </div>
     )
 }

@@ -1,9 +1,17 @@
-import { useState } from 'react'
 import './Layer.css'
 import LayerD from './LayerD'
 
-function LayerC() {
-    const [count, setCount] = useState(0)
+function LayerC({
+    config, 
+    onReset 
+}: { 
+    config: { 
+        fistname: string, 
+        lastname: string, 
+        index: number 
+    }, 
+    onReset: () => void
+}) {
 
     console.log('LayerC rendered!')
 
@@ -12,12 +20,10 @@ function LayerC() {
             <div className="display-block">
                 <p>Layer: <span className="green">C</span></p>
                 <div className="card">
-                    <button onClick={() => setCount((count) => count + 1)}>
-                        count is {count}
-                    </button>
+                    {config.fistname} {config.lastname} - {config.index}
                 </div>
             </div>
-            <LayerD />
+            <LayerD onReset={onReset} />
         </>
     )
 }
