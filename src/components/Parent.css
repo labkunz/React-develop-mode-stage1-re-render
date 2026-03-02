@@ -1,0 +1,6 @@
+.parent-frame {
+    border: 1px solid red;
+    border-radius: 12px;
+    width: 350px;
+    padding: 16px;
+}

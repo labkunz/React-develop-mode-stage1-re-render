@@ -1,0 +1,5 @@
+.frame {
+    border: 1px solid green;
+    border-radius: 12px;
+    padding: 16px;
+}
