@@ -1,6 +1,7 @@
+import React from 'react'
 import './Child.css'
 
-function Child() {
+const Child = React.memo(function Child() {
     console.log('Child rendered')
 
     return (
@@ -8,6 +9,6 @@ function Child() {
             <p>Child Components</p>
         </div>
     ) 
-}
+})
 
 export default Child
