@@ -1,5 +1,5 @@
 import './App.css'
-import LayerA from './components/LayerA'
+import LayerA from './components/case1/LayerA'
 
 function App() {
   console.log('App rendered')
