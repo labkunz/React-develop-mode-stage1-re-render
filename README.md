@@ -22,15 +22,55 @@
 ### Step 2：引入 React.memo，看看他擋住了什麼
 
 - 測試元件：Child
-- 
+  - 加入 `React.memo` 去包裝 Child 元件
+- 使用方式：App使用Parent，Parent使用Child
+- 測試情境：
+  1. 在App使用 counter 並實際去點擊觸發，觀察 rendered 狀況
+  2. 把 counter 移動到Parent，觀察 rendered 狀況
+  3. 更改 Child 元件，加入 Props 讓 Parent 傳入，觀察 rendered 狀況
 
-### 觀察：效能優化方式
+#### 我觀察到了什麼？
+
+- 查看前兩種測試情境，看到使用 `React.memo` 包裝後的 Child 元件已經不會再觸發渲染效果
+- 如果單純傳入 `Object` ，則會讓包裝後的 Child 元件也觸發渲染效果
+
+### Step 3：實做計畫裡的 Mini Demo
+
+- 測試元件：LayerA / LayerB / LayerC / LayerD
+  - LayerA 會建立好 `count`(Primitive) / `config`(Object) / `onReset`(Function)，然後透過 Props 傳遞
+  - LayerB 接收 Props 後，顯示 `count` ，其餘繼續傳遞
+  - LayerC 接收 Props 後，顯示 `config` ，傳遞 `onReset`
+  - LayerD 接收 Props 後，把 `onReset` 綁定在 button 上，透過點擊事件觸發
+- 使用方式：LayerA 嵌入 LayerB、LayerB 嵌入 LayerC、LayerC 嵌入 LayerD
+- 實作目的：讓子元件不會觸發 re-render
+- 觀測工具：**React DevTools Profiler**
+
+#### 實作方式
+
+1. 先加入 `React.memo`
+  - 確保元件本身透過 `React.memo` 包裝成一個渲染優化的元件
+  - 但看到這個例子可以得知，因為有傳入 Object 和 Function 的關係，現在的元件還是會觸發 re-render
+2. 使用 `useMemo` / `useCallback`
+  - 目的：確保 Object 和 Function 不會觸發 re-render
+  - 除了 LayerA 裡面建立的 Object 和 Function 來包裝以外，其他層傳入的 Props 也會包裝起來
+  - 測試後，可以確保單純拿到 Object 和 Function 的元件都不會觸發 re-render
+
+### 額外測試
+
+#### Q1：已經透過 `useMemo` / `useCallback` 包裝傳入的 Props 還有需要包裝嗎？
+
+### 額外觀察
 
 #### 1. composition pattern
 又稱「children as props」
+
+#### 2. Primitive vs References Props
+
 
 ### 補充
 
 #### 1. StrictMode
 
 #### 2. React DevTools Profiler
+
+#### 3. React.memo
