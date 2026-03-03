@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useCallback, useState } from 'react'
 import './Layer.css'
 import LayerB from './LayerB'
 
@@ -10,9 +10,10 @@ function LayerA() {
         index: 583,
     }
 
-    function handleReset() {
-        setCount(0)
-    }
+    const handleReset = useCallback(() => setCount(0), [])
+    // function handleReset() {
+    //     setCount(0)
+    // }
 
     console.log('LayerA rendered!')
 
