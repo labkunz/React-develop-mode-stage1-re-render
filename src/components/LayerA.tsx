@@ -1,14 +1,21 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import './Layer.css'
 import LayerB from './LayerB'
 
 function LayerA() {
     const [count, setCount] = useState(0)
-    const data = {
-        fistname: 'Kent',
-        lastname: 'Chen',
-        index: 583,
-    }
+    const data = useMemo(() => {
+        return {
+            fistname: 'Kent',
+            lastname: 'Chen',
+            index: 583,
+        }
+    }, [])
+    // const data = {
+    //     fistname: 'Kent',
+    //     lastname: 'Chen',
+    //     index: 583,
+    // }
 
     const handleReset = useCallback(() => setCount(0), [])
     // function handleReset() {
@@ -27,7 +34,7 @@ function LayerA() {
                     </button>
                 </div>
             </div>
-            <LayerB count={count} config={data} onReset={handleReset} />
+            <LayerB count={1} config={data} onReset={handleReset} />
         </div>
     )
 }
