@@ -1,7 +1,8 @@
+import React from 'react'
 import './Layer.css'
 import LayerC from './LayerC'
 
-function LayerB({ 
+const LayerB = React.memo(function LayerB({ 
     count, 
     config, 
     onReset 
@@ -27,6 +28,7 @@ function LayerB({
             <LayerC config={config} onReset={onReset} />
         </>
     )
-}
+})
+
 
 export default LayerB

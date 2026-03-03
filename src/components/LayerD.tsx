@@ -1,6 +1,7 @@
+import React from 'react'
 import './Layer.css'
 
-function LayerD({ 
+const LayerD = React.memo(function LayerD({ 
     onReset 
 }: { 
     onReset: () => void
@@ -18,6 +19,6 @@ function LayerD({
             </div>
         </div>
     )
-}
+})
 
 export default LayerD

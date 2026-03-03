@@ -1,7 +1,8 @@
+import React from 'react'
 import './Layer.css'
 import LayerD from './LayerD'
 
-function LayerC({
+const LayerC = React.memo(function LayerC({
     config, 
     onReset 
 }: { 
@@ -26,6 +27,6 @@ function LayerC({
             <LayerD onReset={onReset} />
         </>
     )
-}
+})
 
 export default LayerC
