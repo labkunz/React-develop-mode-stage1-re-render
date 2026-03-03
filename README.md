@@ -71,12 +71,27 @@
 - 在 Profiler 可以看到，透過點擊 counter 來觸發渲染後，LayerB 和 LayerC 都不會 re-render。
 - 表示在傳入 Props 時，其實只要針對源頭使用 `useMemo` / `useCallback` 的處理就可以很好預防子元件的 re-render 了
 
-#### Q2：
+#### Q2：關於 Composition Pattern (Children as Props)
+
+- 起因：
+  - 我在建立 Step1 情境時，使用的是把子元件當作 Props 傳入的寫法(slot)。
+  - 觀察 Console 時發現沒有觸發 re-render
+  - 代表在某些情境下有可能不使用 `useMemo` / `useCallback` 也可以避免觸發 re-render
+- 目的：確認怎麼應用 slot 的情境來避免 re-render
+- 測試元件：LayerA / LayerB / LayerC (case3)
+  - LayerA 和 LayerB 增加為可以傳入 `{ children }` 的方式
+  - LayerA 一樣建立 counter，但原本的 Object 和 Function 移動到 App，由 App 提供
+  - LayerB 把原本可接收 Function 的 Props 去掉
+- 使用方式：統一由 App 去組裝 LayerA / LayerB / LayerC
+- 觀測工具：**React DevTools Profiler**
+
+**測試結果**
+
+- 從 Profiler 來看，這樣的結構也不會觸發子元件的 re-render
+- LayerA / LayerB / LayerC 都沒有使用 `React.memo` 的包裝
+- 在 App 裡面的 Object 和 Function 也沒有用到 `useMemo` / `useCallback`
 
 ### 額外觀察
-
-#### 1. composition pattern
-又稱「children as props」
 
 #### 2. Primitive vs References Props
 
