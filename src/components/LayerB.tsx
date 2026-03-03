@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react'
+import React, { useCallback, useMemo } from 'react'
 import './Layer.css'
 import LayerC from './LayerC'
 
@@ -16,6 +16,7 @@ const LayerB = React.memo(function LayerB({
     onReset: () => void
 }) {
     const memoConfig = useMemo(() => config, [config])
+    const callbackReset = useCallback(() => onReset, [onReset])
     console.log('LayerB rendered!')
 
     return (
@@ -26,7 +27,7 @@ const LayerB = React.memo(function LayerB({
                     count is {count}
                 </div>
             </div>
-            <LayerC config={memoConfig} onReset={onReset} />
+            <LayerC config={memoConfig} onReset={callbackReset} />
         </>
     )
 })
