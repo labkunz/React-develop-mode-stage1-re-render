@@ -1,6 +1,7 @@
 import React from 'react'
 import './Layer.css'
 import LayerB from './LayerB'
+import LayerD from './LayerD'
 
 const LayerC = React.memo(function LayerC({
     config,
@@ -20,12 +21,11 @@ const LayerC = React.memo(function LayerC({
             <div className="display-block">
                 <p>Layer: <span className="green">C</span></p>
                 <div className="card">
-                    <button onClick={() => onConsole()}>
-                        trigger Console
-                    </button>
+                    Middle Layer
                 </div>
             </div>
             <LayerB {...config} />
+            <LayerD onConsole={onConsole} />
         </>
     )
 })
