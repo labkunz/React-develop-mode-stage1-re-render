@@ -59,6 +59,20 @@
 
 #### Q1：已經透過 `useMemo` / `useCallback` 包裝傳入的 Props 還有需要包裝嗎？
 
+- 測試元件：LayerA / LayerB / LayerC (case2)
+  - LayerA 為了觸發render，一樣在裡面建立 counter ，同時建立透過 `useMemo` / `useCallback` 包裝的 Object 和 Function，然後透過 Props 傳遞
+  - LayerB 接收後使用 Object 去顯示，繼續傳遞 Function
+  - LayerC 接收後使用 Function
+- 使用方式：LayerA 嵌入 LayerB、LayerB 嵌入 LayerC
+- 觀測工具：**React DevTools Profiler**
+
+**測試結果**
+
+- 在 Profiler 可以看到，透過點擊 counter 來觸發渲染後，LayerB 和 LayerC 都不會 re-render。
+- 表示在傳入 Props 時，其實只要針對源頭使用 `useMemo` / `useCallback` 的處理就可以很好預防子元件的 re-render 了
+
+#### Q2：
+
 ### 額外觀察
 
 #### 1. composition pattern
