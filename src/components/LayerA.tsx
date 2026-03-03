@@ -4,6 +4,8 @@ import LayerB from './LayerB'
 
 function LayerA() {
     const [count, setCount] = useState(0)
+    const memoCount = useMemo(() => count, [count])
+
     const data = useMemo(() => {
         return {
             fistname: 'Kent',
@@ -34,7 +36,7 @@ function LayerA() {
                     </button>
                 </div>
             </div>
-            <LayerB count={1} config={data} onReset={handleReset} />
+            <LayerB count={memoCount} config={data} onReset={handleReset} />
         </div>
     )
 }
