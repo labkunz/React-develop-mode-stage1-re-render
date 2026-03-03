@@ -1,8 +1,7 @@
-import React from 'react'
 import './Layer.css'
 import LayerC from './LayerC'
 
-const LayerB = React.memo(function LayerB({ 
+function LayerB({ 
     config, 
     onConsole 
 }: { 
@@ -26,7 +25,7 @@ const LayerB = React.memo(function LayerB({
             <LayerC onConsole={onConsole} />
         </>
     )
-})
+}
 
 
 export default LayerB

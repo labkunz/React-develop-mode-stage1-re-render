@@ -1,7 +1,6 @@
-import React from 'react'
 import './Layer.css'
 
-const LayerC = React.memo(function LayerC({
+function LayerC({
     onConsole 
 }: { 
     onConsole: () => void
@@ -20,6 +19,6 @@ const LayerC = React.memo(function LayerC({
             </div>
         </>
     )
-})
+}
 
 export default LayerC
