@@ -71,6 +71,25 @@
 - 在 Profiler 可以看到，透過點擊 counter 來觸發渲染後，LayerB 和 LayerC 都不會 re-render。
 - 表示在傳入 Props 時，其實只要針對源頭使用 `useMemo` / `useCallback` 的處理就可以很好預防子元件的 re-render 了
 
+#### Q1-1：延伸Q1情境，去除掉 React.memo ，那一樣可以避免 re-render 嗎？
+
+- 起因：
+  - 發現Q1的測試程式碼，沒有把 `React.memo` 去掉
+  - 為了確認是不是一定要使用 `React.memo` + `useMemo` / `useCallback` ，所以來測試這個情境
+- 測試元件：LayerA / LayerB / LayerC (case2)
+  - LayerA 保持原樣
+  - LayerB 與 LayerC 中的 `React.memo` 去掉
+- 使用方式：LayerA 嵌入 LayerB、LayerB 嵌入 LayerC
+- 觀測工具：**React DevTools Profiler**
+
+**測試結果**
+
+- 查看 Profiler 的結果，發現觸發 re-render了
+- 那這個結果說明：
+  - 如果一個元件，觸發重新渲染，則裡面使用的其他元件，也一定也會觸發重新渲染
+  - 就算使用 `useMemo` / `useCallback` ，相同元件結構的狀況下沒有經過 `React.memo` 的包裝都無法防止 re-render
+  - 也就是說：在結構無法改變的情況下，要防止 re-render 一定需要先使用 `React.memo` 進行包裝，再來確認 Props 性質來配合使用 `useMemo` / `useCallback`
+
 #### Q2：關於 Composition Pattern (Children as Props)
 
 - 起因：
@@ -90,6 +109,11 @@
 - 從 Profiler 來看，這樣的結構也不會觸發子元件的 re-render
 - LayerA / LayerB / LayerC 都沒有使用 `React.memo` 的包裝
 - 在 App 裡面的 Object 和 Function 也沒有用到 `useMemo` / `useCallback`
+- 表示透過元件結構的切換，是有可能既防止 re-render 的情況，也可以避免付出使用 `React.memo` / `useMemo` / `useCallback` 的代價
+
+#### Q3：關於 Primitive vs References Props
+
+- 起因：
 
 ### 額外觀察
 
@@ -103,3 +127,8 @@
 #### 2. React DevTools Profiler
 
 #### 3. React.memo
+
+### 相關文章
+
+- [The mystery of React Element, children, parents and re-renders](https://www.developerway.com/posts/react-elements-children-parents)
+- [React re-renders guide: everything, all at once](https://www.developerway.com/posts/react-re-renders-guide)
