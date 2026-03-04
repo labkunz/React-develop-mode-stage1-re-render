@@ -15,6 +15,10 @@ function LayerA() {
         alert('trigger function')
     }
 
+    const packFunction = {
+        onConsole: handleConsole
+    }
+
     console.log('LayerA rendered!')
 
     return (
@@ -27,7 +31,7 @@ function LayerA() {
                     </button>
                 </div>
             </div>
-            <LayerC config={data} onConsole={handleConsole} />
+            <LayerC config={data} packFunction={packFunction} />
         </div>
     )
 }

@@ -5,20 +5,18 @@ import LayerD from './LayerD'
 
 const LayerC = React.memo(function LayerC({
     config,
-    onConsole 
+    packFunction, 
 }: { 
     config: {
         fistname: string
         lastname: string
         index: number
     }
-    onConsole: () => void
+    packFunction: {
+        onConsole: () => void
+    }
 }) {
     console.log('LayerC rendered!')
-
-    const packFunction = {
-        onConsole
-    }
 
     return (
         <>

@@ -7,6 +7,7 @@ const LayerD = React.memo(function LayerD({
     onConsole: () => void
 }) {
     console.log('LayerD rendered!')
+    console.log('onConsole: ', onConsole)
 
     return (
         <>
