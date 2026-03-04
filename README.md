@@ -114,21 +114,63 @@
 #### Q3：關於 Primitive vs References Props
 
 - 起因：
+  - 實作 Step2 時，我把 Object 使用解構賦值(Destructuring Assignment)的寫法來傳入元件
+  - 在已經使用 `React.memo` 的情況下，不會觸發 re-render
+  - 表示透過不同寫法，或許可以避免意外的 re-render 情況
+- 目的：確認目前已知的 JavaScript 語法是否能避免掉因 Object 和 Function 造成的 re-render
+- 測試元件：LayerA / LayerB / LayerC / LayerD (case4)
+  - LayerB / LayerC / LayerD 都有使用 `React.memo`
+  - LayerA 會傳入未經 `useMemo` 和 `useCallback` 包裝的 Object 和 Function
+  - LayerC 只單純作為中間層，繼續傳遞 Object 和 Function
+  - LayerB 只接收 Object
+  - LayerD 只接收 Function
+- 使用方式：LayerA 嵌入 LayerC、LayerC 嵌入 LayerB 和 LayerD
+- 觀測工具：**React DevTools Profiler**
 
-### 額外觀察
+**測試結果**
 
-#### 2. Primitive vs References Props
+- 猜想：
+  - 因為已知 Object 透過解構賦值的方式可以避免 re-render
+  - 所以第一次測試，也試圖把 Function 放進去新的 Object，然後一樣透過解構賦值的方式去傳入 Props
+- 結果：Function 無法避免，依舊會觸發 re-render
+- 搜集資料：
+  1. 查看 `useCallback` 的實作方式
+    > 如果 `useCallback` 可以防止因 Function 觸發的 re-render，表示實作時一定有做到些什麼。
+    > 可以從這個角度去查看有沒有可以透過 JavaScript 語法直接避免 re-render 的機會。
+  2. 確認 JavaScript Function 的性質
+    > Function 本身就是物件。
+    > 物件的執行方式：只要執行到關於 Object 或是 Function，都會做一件事-重新分配記憶體，指派到這個 Object 或 Function
 
+  總合以上結果來看：大概可以得到兩個概念
+  1. 表示 Function 本身無法避免 re-render
+  2. 就算 Object 可以透過解構賦值去避免，也僅限於 Primitive 性質的變數(ex: `string`, `number`, `boolean`)
+  3. 呈上，如果 Object 裡面還有另一個 Object 或是 Function，這些屬於 References 的變數就算解構，也依舊會觸發 re-render
+- 重新猜想：
+  - 如果 Function 無法避免，可能要回到 Composition Pattern 的概念去嘗試
+  - 實際做法是把該 Function 移到更上層(該例是需要移動到App)，讓 Function 只需要經過初次建立的渲染後可以直接使用
+- 重新測試結果：確實可以避免掉子元件(LayerD)的 re-render
+- 結論：
+  1. 雖然可以成功避免，但也表示無法使用到子元件裡面的 state 和 prop
+  2. 如果該 Function 是需要使用 state 和 prop，那還是只能依靠 `React.memo` + `useCallback` 去避免 re-render
 
 ### 補充
 
 #### 1. StrictMode
+React提供的元件，目的是進行額外一次的渲染來先檢查出是否可能會出現bug
 
 #### 2. React DevTools Profiler
+官方提供的檢查工具，可以查看畫面上有哪些元件，也可以查看每個元件發生渲染的狀況。
 
 #### 3. React.memo
+React提供的 Function，幫助你把元件額外包裝，來避面可能的 re-render
 
 ### 相關文章
 
+**About Composition Pattern (Children as Props)**
 - [The mystery of React Element, children, parents and re-renders](https://www.developerway.com/posts/react-elements-children-parents)
 - [React re-renders guide: everything, all at once](https://www.developerway.com/posts/react-re-renders-guide)
+
+**About Function**
+- [MDN — Function (Global Objects)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Function)
+- [MDN — Memory Management](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Memory_management)
+- [MDN — Glossary: Function](https://developer.mozilla.org/en-US/docs/Glossary/Function)
