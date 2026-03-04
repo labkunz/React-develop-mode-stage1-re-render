@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './Layer.css'
 import LayerC from './LayerC'
 
-function LayerA() {
+function LayerA({ onConsole }: { onConsole: () => void }) {
     const [count, setCount] = useState(0)
 
     const data = {
@@ -11,12 +11,8 @@ function LayerA() {
         index: 583,
     }
 
-    function handleConsole() {
-        alert('trigger function')
-    }
-
     const packFunction = {
-        onConsole: handleConsole
+        onConsole: onConsole
     }
 
     console.log('LayerA rendered!')
