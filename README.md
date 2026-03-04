@@ -10,8 +10,26 @@
 - 使用方式：App使用Parent，Parent使用Child
 - 測試情境：
   1. 在App使用 counter 並實際去點擊觸發，觀察 rendered 狀況
+
+      counter點擊觸發前：
+      ![counter點擊觸發前](./image/step1/stage1-subject2-step1-part1-prepare.png)
+
+      counter點擊觸發後：
+      ![counter點擊觸發後](./image/step1/stage1-subject2-step1-part1-watch.png)
   2. 把 counter 移動到Parent，觀察 rendered 狀況
+
+      counter點擊觸發前：
+      ![counter點擊觸發前](./image/step1/stage1-subject2-step1-part2-prepare.png)
+
+      counter點擊觸發後：
+      ![counter點擊觸發後](./image/step1/stage1-subject2-step1-part2-watch.png)
   3. 不使用 counter ，改成別的 state 並改變它，觀察 rendered 狀況
+
+      counter點擊觸發前：
+      ![counter點擊觸發前](./image/step1/stage1-subject2-step1-part3-prepare.png)
+
+      counter點擊觸發後：
+      ![counter點擊觸發後](./image/step1/stage1-subject2-step1-part3-watch.png)
 
 #### 我觀察到了什麼？
 
@@ -32,7 +50,14 @@
 #### 我觀察到了什麼？
 
 - 查看前兩種測試情境，看到使用 `React.memo` 包裝後的 Child 元件已經不會再觸發渲染效果
-- 如果單純傳入 `Object` ，則會讓包裝後的 Child 元件也觸發渲染效果
+- 如果單純傳入 Object ，則會讓包裝後的 Child 元件也觸發渲染效果
+
+#### 為什麼？
+
+1. 經由 `React.memo` 包裝後的元件會避免在傳入的 Props 沒有任何改變時，還會觸發 re-render
+2. Object 在 JavaScript 的機制下，只要讀取到關於 Object 設值的地方，都會重新賦予記憶體位置
+3. 就算是兩個相同內容的 Function 或 Object，因變數被賦予的是「記憶體位置」，所以在做兩者是否相同的判斷上，JavaScript 會回傳 false
+4. 所以 `React.memo` 包裝後的元件，Props 直接使用 Object 傳入時，關於 Props 就會被認定是有變化的，因此觸發 re-render
 
 ### Step 3：實做計畫裡的 Mini Demo
 
@@ -61,6 +86,7 @@
 
 - 測試元件：LayerA / LayerB / LayerC (case2)
   - LayerA 為了觸發render，一樣在裡面建立 counter ，同時建立透過 `useMemo` / `useCallback` 包裝的 Object 和 Function，然後透過 Props 傳遞
+  - LayerB / LayerC 都有使用 `React.memo` 去包裝
   - LayerB 接收後使用 Object 去顯示，繼續傳遞 Function
   - LayerC 接收後使用 Function
 - 使用方式：LayerA 嵌入 LayerB、LayerB 嵌入 LayerC
@@ -76,7 +102,7 @@
 - 起因：
   - 發現Q1的測試程式碼，沒有把 `React.memo` 去掉
   - 為了確認是不是一定要使用 `React.memo` + `useMemo` / `useCallback` ，所以來測試這個情境
-- 測試元件：LayerA / LayerB / LayerC (case2)
+- 測試元件：LayerA / LayerB / LayerC (case2.1)
   - LayerA 保持原樣
   - LayerB 與 LayerC 中的 `React.memo` 去掉
 - 使用方式：LayerA 嵌入 LayerB、LayerB 嵌入 LayerC
@@ -127,18 +153,32 @@
 - 使用方式：LayerA 嵌入 LayerC、LayerC 嵌入 LayerB 和 LayerD
 - 觀測工具：**React DevTools Profiler**
 
-**測試結果**
+**測試過程**
 
-- 猜想：
-  - 因為已知 Object 透過解構賦值的方式可以避免 re-render
-  - 所以第一次測試，也試圖把 Function 放進去新的 Object，然後一樣透過解構賦值的方式去傳入 Props
+- 前提：Object 透過解構賦值的方式，傳入已使用 `React.memo` 包裝後的元件，不會觸發 re-render
+- 測試資料：
+
+  ```javascript
+  const data = {
+    fistname: 'Kent',
+    lastname: 'Chen',
+    index: 583,
+  }
+  ```
+**解釋**
+> 可以看到我使用的 Object 裡面個別的資料都是 Primitive 性質。  
+> 透過解構賦值，可以把 Object 拆解成各自獨立的 Props。  
+> 在各自獨立的 Props 都是 Primitive 的狀況下，`React.memo` 可以判斷出 Props 沒有變化，自然也不會觸發 re-render
+
+**猜想：是不是把 Function 放進去新的 Object，然後一樣透過解構賦值的方式去傳入 Props，也可以不觸發 re-render ？**
+
 - 結果：Function 無法避免，依舊會觸發 re-render
 - 搜集資料：
-  1. 查看 `useCallback` 的實作方式
-    > 如果 `useCallback` 可以防止因 Function 觸發的 re-render，表示實作時一定有做到些什麼。
+  1. 查看 `useCallback` 的實作方式  
+    > 如果 `useCallback` 可以防止因 Function 觸發的 re-render，表示實作時一定有做到些什麼。  
     > 可以從這個角度去查看有沒有可以透過 JavaScript 語法直接避免 re-render 的機會。
   2. 確認 JavaScript Function 的性質
-    > Function 本身就是物件。
+    > Function 本身就是物件。  
     > 物件的執行方式：只要執行到關於 Object 或是 Function，都會做一件事-重新分配記憶體，指派到這個 Object 或 Function
 
   總合以上結果來看：大概可以得到兩個概念
@@ -148,15 +188,16 @@
 - 重新猜想：
   - 如果 Function 無法避免，可能要回到 Composition Pattern 的概念去嘗試
   - 實際做法是把該 Function 移到更上層(該例是需要移動到App)，讓 Function 只需要經過初次建立的渲染後可以直接使用
-- 重新測試結果：確實可以避免掉子元件(LayerD)的 re-render
-- 結論：
-  1. 雖然可以成功避免，但也表示無法使用到子元件裡面的 state 和 prop
-  2. 如果該 Function 是需要使用 state 和 prop，那還是只能依靠 `React.memo` + `useCallback` 去避免 re-render
+- 重新測試結果：確實可以避免掉子元件(LayerD)的 re-render 
+
+**小結：**
+> 1. 雖然可以成功避免，但也表示無法使用到子元件裡面的 state 和 prop  
+> 2. 如果該 Function 是需要使用 state 和 prop，那還是只能依靠 `React.memo` + `useCallback` 去避免 re-render  
 
 ### 補充
 
 #### 1. StrictMode
-React提供的元件，目的是進行額外一次的渲染來先檢查出是否可能會出現bug
+React提供的元件，在開發模式下會額外渲染一次，來先檢查元件是否可能會出現bug
 
 #### 2. React DevTools Profiler
 官方提供的檢查工具，可以查看畫面上有哪些元件，也可以查看每個元件發生渲染的狀況。
