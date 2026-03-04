@@ -16,6 +16,10 @@ const LayerC = React.memo(function LayerC({
 }) {
     console.log('LayerC rendered!')
 
+    const packFunction = {
+        onConsole
+    }
+
     return (
         <>
             <div className="display-block">
@@ -25,7 +29,7 @@ const LayerC = React.memo(function LayerC({
                 </div>
             </div>
             <LayerB {...config} />
-            <LayerD onConsole={onConsole} />
+            <LayerD {...packFunction} />
         </>
     )
 })
